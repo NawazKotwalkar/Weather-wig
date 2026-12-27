@@ -115,3 +115,9 @@ form.addEventListener("submit", async (event) => {
     button.disabled = false;
   }
 });
+document.querySelector("#clear-history").addEventListener("click", () => {
+  // remove the saved "history" key
+  localStorage.removeItem("history");
+  // redraw the list
+  showHistory();
+});
