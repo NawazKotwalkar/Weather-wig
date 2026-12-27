@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Weather</h1>
+    <form id="search-form">
+      <label for="city">City</label>
+      <input id="city" required autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <p id="status" aria-live="polite">Search a city to see its weather</p>
+    <section id="result">
+      <h2 id="place">Mumbai</h2>
+      <p id="temp">29°C</p>
+      <p id="details">Humidity 70% · Wind 12 km/h</p>
+      <p id="updated">Updated 14:15 IST</p>
+    </section>
+  </main>
+</body>
+</html>

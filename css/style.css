@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+main { max-width: 24rem; margin: 0 auto; }
+
+form { display: flex; gap: 0.5rem; align-items: center; }
+input { flex: 1; min-width: 0; padding: 0.5rem; }
+button { padding: 0.5rem 1rem; }
+
+#result { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; text-align: center; }
+#temp { font-size: 3rem; font-weight: bold; margin: 0.5rem 0; }
+[hidden] { display: none !important; }
