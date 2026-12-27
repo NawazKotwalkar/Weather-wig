@@ -9,3 +9,4 @@ button { padding: 0.5rem 1rem; }
 #result { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; text-align: center; }
 #temp { font-size: 3rem; font-weight: bold; margin: 0.5rem 0; }
 [hidden] { display: none !important; }
+#history { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }

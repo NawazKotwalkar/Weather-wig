@@ -34,7 +34,59 @@ function render({ place, current }) {
     `Updated ${current.time.slice(11)} local time`;
   result.hidden = false;
 }
+const historyList = document.querySelector("#history");
+const TEN_MINUTES = 10 * 60 * 1000;
 
+function load(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // storage blocked or full: the app still works
+  }
+}
+
+async function getCachedWeather(city) {
+  const key = `weather:${city.toLowerCase()}`;
+  const saved = load(key, null);
+  if (saved && Date.now() - saved.savedAt < TEN_MINUTES) return saved.data;
+
+  const data = await getWeather(city);
+  if (data) save(key, { savedAt: Date.now(), data });
+  return data;
+}
+
+function showHistory() {
+  historyList.replaceChildren();
+  for (const city of load("history", [])) {
+    const item = document.createElement("li");
+    const chip = document.createElement("button");
+    chip.textContent = city;
+    chip.addEventListener("click", () => {
+      input.value = city;
+      form.requestSubmit();
+    });
+    item.append(chip);
+    historyList.append(item);
+  }
+}
+
+function addToHistory(city) {
+  const others = load("history", []).filter(
+    (c) => c.toLowerCase() !== city.toLowerCase()
+  );
+  save("history", [city, ...others].slice(0, 5));
+  showHistory();
+}
+
+showHistory();
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const city = input.value.trim();
@@ -48,10 +100,11 @@ form.addEventListener("submit", async (event) => {
   statusEl.textContent = "Loading…";
 
   try {
-    const data = await getWeather(city);
+    const data = await getCachedWeather(city);   // was getWeather
     if (data) {
-      render(data);
-      statusEl.textContent = "";
+    render(data);
+    addToHistory(city);                        // was missing
+    statusEl.textContent = "";
     } else {
       statusEl.textContent = "No city found. Check the spelling.";
     }
