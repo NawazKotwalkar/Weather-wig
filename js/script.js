@@ -49,7 +49,7 @@ function save(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // storage blocked or full: the app still works
+    
   }
 }
 
